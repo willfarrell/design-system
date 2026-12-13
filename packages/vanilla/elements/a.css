@@ -68,7 +68,7 @@ a:visited {
 	display: inline;
 }
 
-[href^="https://"]:not(:has(img), .button)::after {
+:is([href^="https://"], [rel~="external"]):not(:has(img), .button)::after {
 	content: "↗";
 	position: relative;
 	inset-inline-end: -0.125rem;

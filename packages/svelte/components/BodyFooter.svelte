@@ -96,6 +96,7 @@ const url = $derived.by(() => {
           & > footer {
             display: flex;
             gap: 1em;
+            margin-block-start: auto;
             /* aside + main + scrollspy */
             padding: 0.5em var(--padding-page-inline);
             border-block-start: solid #555 1px;

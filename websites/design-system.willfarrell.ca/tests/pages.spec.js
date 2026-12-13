@@ -11,7 +11,12 @@ const paths = globSync("**/+page.svelte", { cwd: routesDir })
 			`/${file}`.replace(/\/\+page\.svelte$/, "").replace(/\/\([^/]+\)/g, "") ||
 			"/",
 	)
-	.filter((loc) => !loc.includes("[") && loc !== "/component/dialog-fallback")
+	.filter(
+		(loc) =>
+			!loc.includes("[") &&
+			loc !== "/component/dialog-fallback" &&
+			loc !== "/r/external",
+	)
 	.sort();
 
 const apcaPaths = new Set([
