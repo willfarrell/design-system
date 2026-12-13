@@ -15,7 +15,6 @@ import {
 	// strategyLocalDownload,
 	// strategyPartition,
 	// strategyHTMLPartition,
-	getMethod,
 	// patchMethod,
 	pathPattern,
 	// postMethod,
@@ -46,7 +45,7 @@ const config = compileConfig({
 			middlewares: [saveDataMiddleware()],
 		},
 	],
-	methods: [getMethod],
+	methods: ["GET"],
 	strategy: strategyStaleWhileRevalidate,
 	middlewares: [
 		// fallbackMiddleware({

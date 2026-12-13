@@ -2,12 +2,13 @@
 import "#styles/above.css";
 import { setContext } from "svelte";
 import bootstrapUrl from "#scripts/bootstrap.js?worker&url";
+import { externalLinkPath } from "#scripts/pages.js";
 import belowStyles from "#styles/below.css?url";
 import printStyles from "#styles/print.css?url";
 
 const { children } = $props();
 
-setContext("externalLinkPath", "/r/external");
+setContext("externalLinkPath", externalLinkPath);
 </script>
 
 <svelte:head>

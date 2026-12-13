@@ -39,7 +39,7 @@ test("copy writes the code block and announces the confirmation", async ({
 	const button = page
 		.locator('[is="ds-codeblock-actions"]')
 		.first()
-		.getByRole("button", { name: "Copy" });
+		.locator('button[is="ds-copy"]');
 	await button.click();
 	await expect(button).toHaveAccessibleName("Copied");
 	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
