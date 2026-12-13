@@ -31,6 +31,7 @@
 ### Labeling Priority
 
 Use this priority order when labeling controls ([my-priority-of-methods-for-labeling-a-control](https://adrianroselli.com/2020/01/my-priority-of-methods-for-labeling-a-control.html)):
+
 1. **`<label for="id">`**: Native HTML. Provides click-to-focus, voice control support, 20+ years of browser support.
 2. **`aria-labelledby`** pointing to visible text: Works with voice control. All users see the label.
 3. **Visually-hidden content** (`.visually-hidden` class): Only assistive technology users perceive it. No increased hit area.
@@ -391,6 +392,7 @@ Use the standard pattern for content that should be accessible to screen readers
 ```
 
 Key points:
+
 - `:not(:focus):not(:active)` allows focused elements (e.g., skip links) to become visible.
 - `clip-path: inset(50%)` is required because `clip` alone is deprecated.
 - Never use `display: none` or `visibility: hidden` for content that should remain in the accessibility tree.
@@ -429,6 +431,7 @@ This design system targets **WCAG 2.2 Level AA** with select Level AAA criteria:
 ## References
 
 All guidelines in this spec are grounded in Adrian Roselli's accessibility research, cached locally at `docs/adrianroselli.com/`. Each section links to the relevant source post(s). Additional references:
+
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/)
 - [HTML Specification](https://html.spec.whatwg.org/)

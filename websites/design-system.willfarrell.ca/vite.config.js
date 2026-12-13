@@ -12,7 +12,7 @@ const domain = process.env.DOMAIN ?? pkg.name;
 export default defineConfig({
 	plugins: [
 		sveltekit({
-			adapter: adapter({ platformProxy: { persist: false } }),
+			adapter: adapter({ persistState: false }),
 			appDir: "_",
 			files: { serviceWorker: "src/scripts/service-worker" },
 			csp: tardisec.kit.csp,

@@ -41,7 +41,7 @@ describe("r/external page", () => {
 		assert.strictEqual(body.match(/<a /g).length, 2);
 		assert.match(
 			body,
-			/<a href="https:\/\/example\.org:8443\/a\?b=1&amp;c=2" rel="noopener noreferrer external">Continue to example\.org:8443<\/a>/,
+			/<a href="https:\/\/example\.org:8443\/a\?b=1&amp;c=2" class="button" rel="noopener" target="_blank">Continue <span class="visually-hidden">to example\.org:8443<\/span><span class="visually-hidden">\(opens in new tab\)<\/span><\/a>/,
 		);
 		assert.match(body, /<a href="\/demo\/link\?x=1" class="back">Back<\/a>/);
 	});

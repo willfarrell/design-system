@@ -88,9 +88,12 @@ test("Continue navigates to the destination", async ({
 		}),
 	);
 	await page.goto(path);
-	await page.getByRole("link", { name: "Continue to example.org" }).click();
-	await page.waitForURL("https://example.org/");
-	await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+	const [destination] = await Promise.all([
+		context.waitForEvent("page"),
+		page.getByRole("link", { name: "Continue to example.org" }).click(),
+	]);
+	await destination.waitForURL("https://example.org/");
+	await expect(destination.getByRole("heading", { level: 1 })).toHaveText(
 		"Destination",
 	);
 });
