@@ -8,6 +8,28 @@ a {
 	text-underline-position: under;
 }
 
+:is(
+		nav,
+		li,
+		address,
+		header,
+		footer,
+		aside,
+		menu,
+		summary,
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6
+	)
+	a {
+	display: inline-flex;
+	min-block-size: 24px;
+	min-inline-size: 24px;
+}
+
 a:hover,
 a:focus-visible {
 	color: var(--color-link-hover);
@@ -41,27 +63,6 @@ a:visited {
 /* \1F5D7 overlap */
 /* \1F855 NE arrow */
 /* div, .button for cms pages linking to hubs - deprecate when hubs share same domain */
-:is(
-		nav,
-		li,
-		address,
-		header,
-		footer,
-		aside,
-		menu,
-		summary,
-		h1,
-		h2,
-		h3,
-		h4,
-		h5,
-		h6
-	)
-	a {
-	display: inline-flex;
-	min-block-size: 24px;
-	min-inline-size: 24px;
-}
 
 /* inline, as text-box trim on the heading cuts a wrapped atomic box (inline-flex or inline-block) to one line; the heading line height still meets the 24px target */
 :is(h1, h2, h3, h4, h5, h6) > a:not([href^="#"]) {

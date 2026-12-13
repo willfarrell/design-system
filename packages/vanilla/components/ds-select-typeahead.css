@@ -94,6 +94,24 @@
 	border-block-start: 0;
 }
 
+.autocomplete__option--odd {
+	background-color: var(--color-l1);
+}
+
+.autocomplete__option--focused,
+.autocomplete__option:hover {
+	color: var(--color-fill-text);
+	background-color: var(--color-main-bold);
+	border-color: var(--color-main-bold);
+	outline: none;
+}
+
+.autocomplete__option--no-results {
+	color: color-mix(in oklch, var(--color-text), transparent 30%);
+	background-color: var(--color-l1);
+	cursor: not-allowed;
+}
+
 .autocomplete__menu [role="group"] {
 	display: block;
 
@@ -114,24 +132,6 @@
 	& .autocomplete__option {
 		padding-inline-start: calc(var(--padding-fixed) * 2);
 	}
-}
-
-.autocomplete__option--odd {
-	background-color: var(--color-l1);
-}
-
-.autocomplete__option--focused,
-.autocomplete__option:hover {
-	color: var(--color-fill-text);
-	background-color: var(--color-main-bold);
-	border-color: var(--color-main-bold);
-	outline: none;
-}
-
-.autocomplete__option--no-results {
-	color: color-mix(in oklch, var(--color-text), transparent 30%);
-	background-color: var(--color-l1);
-	cursor: not-allowed;
 }
 
 @media (forced-colors: active) {
