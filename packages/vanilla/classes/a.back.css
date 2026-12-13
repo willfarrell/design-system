@@ -1,4 +1,10 @@
 /* back button should be before <main> */
+.back {
+	display: inline-block;
+	min-inline-size: 44px;
+	padding-block: calc((44px - 1lh) / 2);
+}
+
 .back:before {
 	content: "\2039"; /* left chevron */
 	position: relative;

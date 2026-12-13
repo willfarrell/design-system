@@ -3,6 +3,10 @@ details {
 	inline-size: 100%;
 }
 
+summary {
+	cursor: pointer;
+}
+
 /* reset */
 
 /* Safari 16.6 Extra */
@@ -18,8 +22,4 @@ details[open] > summary:first-of-type {
 /* biome-ignore lint/style/noDescendingSpecificity: Safari 16.6 fallback ordering */
 details > summary:first-of-type {
 	list-style: inside disclosure-closed;
-}
-
-summary {
-	cursor: pointer;
 }

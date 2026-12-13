@@ -50,7 +50,7 @@ test("Text selection on card does not trigger navigation", async ({ page }) => {
 	await page.goto(path);
 	await page.waitForLoadState("domcontentloaded");
 	const card = page.locator('[is="ds-card"]').first();
-	const box = await card.boundingBox();
+	const box = await card.locator("p").first().boundingBox();
 	// Simulate a slow click-drag (>200ms) to select text
 	await page.mouse.move(box.x + 20, box.y + box.height / 2);
 	await page.mouse.down();

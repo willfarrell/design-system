@@ -2,6 +2,7 @@
 import "#styles/above.css";
 import H1 from "@willfarrell-ds/svelte/components/Heading1.svelte";
 import Image from "@willfarrell-ds/svelte/components/Image.svelte";
+import A from "@willfarrell-ds/svelte/elements/a.svelte";
 import Div from "@willfarrell-ds/svelte/elements/div.svelte";
 import Main from "@willfarrell-ds/svelte/elements/main.svelte";
 import P from "@willfarrell-ds/svelte/elements/p.svelte";
@@ -42,6 +43,7 @@ const message = $derived(page.error?.message ?? "An error occurred");
             loading="eager"
         />
         <H1>{status} {message}</H1>
+        <P>This page is not available. <A href="/">Go to the home page</A>.</P>
         {#if status === 500}
             <P>
                 {import.meta.env.AWS_REQUEST_ID ??
@@ -64,7 +66,7 @@ const message = $derived(page.error?.message ?? "An error occurred");
                 block-size: 100%;
 
                 & div {
-                    inline-size: 40ch;
+                    inline-size: min(40ch, 100%);
                     text-align: center;
                 }
                 & span {

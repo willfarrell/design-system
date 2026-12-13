@@ -18,6 +18,11 @@ ul:has(> li > [is="ds-card"]) {
 
 	box-shadow: var(--shadow-raised);
 
+	&:has(a:focus-visible) {
+		outline: 0.25rem solid var(--color-focus);
+		outline-offset: 0.25rem;
+	}
+
 	&:defined:has(a) {
 		cursor: pointer;
 		& a {
@@ -30,11 +35,6 @@ ul:has(> li > [is="ds-card"]) {
 
 	& :where(h2, h3, h4, h5, h6) {
 		--font-size: 125%;
-	}
-
-	&:has(a:focus-visible) {
-		outline: 0.25rem solid var(--color-focus);
-		outline-offset: 0.25rem;
 	}
 
 	& .img {

@@ -1,5 +1,5 @@
 .container {
-	max-inline-size: 60ch;
+	max-inline-size: min(60ch, 100%);
 	margin: 0 auto;
 	/* --padding-page: 5vw */
 	/* padding: 0 calc(var(--padding-page) + var(--width-scrollbar)) 0
