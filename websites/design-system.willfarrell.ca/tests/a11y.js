@@ -1038,7 +1038,12 @@ export function layoutTests(test, path, otherPaths) {
 				if (!footer) return [];
 				const links = footer.querySelectorAll("a[href]");
 				return Array.from(links).map((a) => {
-					const href = a.getAttribute("href");
+					let href = a.getAttribute("href");
+					if (a.origin === location.origin && a.pathname === "/r/external") {
+						const params = new URLSearchParams(a.search);
+						params.delete("from");
+						href = `${a.pathname}?${params}${a.hash}`;
+					}
 					const text = (a.textContent || "").trim().toLowerCase();
 					return { href, text };
 				});
