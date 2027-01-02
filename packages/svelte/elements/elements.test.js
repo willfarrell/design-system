@@ -8,6 +8,7 @@ const externalLinkContext = (sameSiteHosts) =>
 		["externalLinkSameSiteHosts", sameSiteHosts],
 	]);
 
+// [href, expected href attribute as serialised in the HTML]
 const externalLinks = [
 	["https://example.org", "/r/cross-origin/example.org/"],
 	[
@@ -16,7 +17,7 @@ const externalLinks = [
 	],
 	[
 		"https://example.org/a?b=1&c=2?d",
-		"/r/cross-origin/example.org/a?b=1&c=2?d",
+		"/r/cross-origin/example.org/a?b=1&amp;c=2?d",
 	],
 	["https://www.example.com/a#b", "/r/same-origin/www.example.com/a#b"],
 	["https://app.example.com/a", "/r/same-site/app.example.com/a"],
@@ -37,8 +38,6 @@ const unroutableLinks = [
 	"https://[::1]/",
 	"https://*.example.org/",
 ];
-
-const escapeAttribute = (value) => value.replaceAll("&", "&amp;");
 
 describe("video", () => {
 	it("does not autoplay by default", async () => {
@@ -121,10 +120,7 @@ describe("a with an external link path", () => {
 				{ href },
 				externalLinkContext(["app.example.com"]),
 			);
-			assert.strictEqual(
-				body,
-				`<a href="${escapeAttribute(expected)}" rel="external"></a>`,
-			);
+			assert.strictEqual(body, `<a href="${expected}" rel="external"></a>`);
 		});
 	}
 
@@ -218,7 +214,7 @@ describe("area with an external link path", () => {
 			);
 			assert.strictEqual(
 				body,
-				`<area href="${escapeAttribute(expected)}" alt="x" rel="external"/>`,
+				`<area href="${expected}" alt="x" rel="external"/>`,
 			);
 		});
 	}
