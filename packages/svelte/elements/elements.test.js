@@ -2,14 +2,42 @@ import assert from "node:assert";
 import { afterEach, describe, it } from "node:test";
 import { page, render } from "../render.testutil.js";
 
-const noticeUrl = (body) =>
-	new URL(
-		body.match(/href="([^"]*)"/)[1].replaceAll("&amp;", "&"),
-		"http://localhost",
-	);
+const externalLinkContext = (sameSiteHosts) =>
+	new Map([
+		["externalLinkPath", "/r"],
+		["externalLinkSameSiteHosts", sameSiteHosts],
+	]);
 
-const externalLinkContext = () =>
-	new Map([["externalLinkPath", "/r/external"]]);
+// [href, expected href attribute as serialised in the HTML]
+const externalLinks = [
+	["https://example.org", "/r/cross-origin/example.org/"],
+	[
+		"https://github.com/a%20b/c%2Fd/?q=x%26y#readme",
+		"/r/cross-origin/github.com/a%20b/c%2Fd/?q=x%26y#readme",
+	],
+	[
+		"https://example.org/a?b=1&c=2?d",
+		"/r/cross-origin/example.org/a?b=1&amp;c=2?d",
+	],
+	["https://www.example.com/a#b", "/r/same-origin/www.example.com/a#b"],
+	["https://app.example.com/a", "/r/same-site/app.example.com/a"],
+	["https://evil-app.example.com/", "/r/cross-origin/evil-app.example.com/"],
+	[
+		"https://app.example.com.evil.example/",
+		"/r/cross-origin/app.example.com.evil.example/",
+	],
+];
+
+const unroutableLinks = [
+	"https://example.org/caf%E9",
+	"https://example.org/__data.json",
+	"https://example.org/x.html__data.json",
+	"https://example.org/__route.js",
+	"https://example.org/?x-sveltekit-foo=1",
+	"https://user@example.org/",
+	"https://[::1]/",
+	"https://*.example.org/",
+];
 
 describe("video", () => {
 	it("does not autoplay by default", async () => {
@@ -84,18 +112,46 @@ describe("a with an external link path", () => {
 		assert.strictEqual(body, newTab);
 	});
 
-	it("routes external links through the path", async () => {
-		page.url = new URL("http://localhost/demo/link?a=1#b");
+	for (const [href, expected] of externalLinks) {
+		it(`routes ${href} through the path`, async () => {
+			page.url = new URL("https://www.example.com/demo/link?a=1#b");
+			const { body } = await render(
+				path,
+				{ href },
+				externalLinkContext(["app.example.com"]),
+			);
+			assert.strictEqual(body, `<a href="${expected}" rel="external"></a>`);
+		});
+	}
+
+	it("treats every other host as cross-origin without a same-site list", async () => {
+		page.url = new URL("https://www.example.com/");
+		const { body } = await render(
+			path,
+			{ href: "https://app.example.com/a" },
+			externalLinkContext(),
+		);
+		assert.match(body, /href="\/r\/cross-origin\/app\.example\.com\/a"/);
+	});
+
+	for (const href of unroutableLinks) {
+		it(`opens ${href} in a new tab because the path cannot carry it`, async () => {
+			const { body } = await render(path, { href }, externalLinkContext());
+			assert.strictEqual(
+				body,
+				`<a href="${href}" rel="noopener" target="_blank"><span class="visually-hidden">(opens in new tab)</span></a>`,
+			);
+		});
+	}
+
+	it("opens external links in a new tab when the page url is not known", async () => {
+		page.url = undefined;
 		const { body } = await render(
 			path,
 			{ href: "https://example.org" },
 			externalLinkContext(),
 		);
-		assert.strictEqual(
-			body,
-			'<a href="/r/external?url=https%3A%2F%2Fexample.org&amp;from=%2Fdemo%2Flink%3Fa%3D1" rel="external"></a>',
-		);
-		assert.doesNotMatch(body, /target|opens in new tab/);
+		assert.strictEqual(body, newTab);
 	});
 
 	it("appends external to a supplied rel and keeps a supplied target", async () => {
@@ -114,15 +170,6 @@ describe("a with an external link path", () => {
 			externalLinkContext(),
 		);
 		assert.match(body, / rel="external nofollow"/);
-	});
-
-	it("round-trips a url containing & and ?", async () => {
-		const href = "https://example.org/a?b=1&c=2?d";
-		const { body } = await render(path, { href }, externalLinkContext());
-		const url = noticeUrl(body);
-		assert.strictEqual(url.pathname, "/r/external");
-		assert.strictEqual(url.searchParams.get("url"), href);
-		assert.strictEqual(url.searchParams.get("from"), "/");
 	});
 
 	for (const href of ["/path", "#section", "http://example.org"]) {
@@ -157,13 +204,53 @@ describe("area with an external link path", () => {
 		assert.strictEqual(body, newTab);
 	});
 
-	it("routes external links through the path", async () => {
-		page.url = new URL("http://localhost/demo/link");
+	for (const [href, expected] of externalLinks) {
+		it(`routes ${href} through the path`, async () => {
+			page.url = new URL("https://www.example.com/demo/link?a=1#b");
+			const { body } = await render(
+				path,
+				{ href, alt: "x" },
+				externalLinkContext(["app.example.com"]),
+			);
+			assert.strictEqual(
+				body,
+				`<area href="${expected}" alt="x" rel="external"/>`,
+			);
+		});
+	}
+
+	it("appends external to a supplied rel and does not repeat it", async () => {
+		for (const [rel, expected] of [
+			["nofollow", "nofollow external"],
+			["external nofollow", "external nofollow"],
+		]) {
+			const { body } = await render(
+				path,
+				{ ...props, rel },
+				externalLinkContext(),
+			);
+			assert.ok(body.includes(` rel="${expected}"`), body);
+		}
+	});
+
+	for (const href of unroutableLinks) {
+		it(`opens ${href} in a new tab because the path cannot carry it`, async () => {
+			const { body } = await render(
+				path,
+				{ href, alt: "x" },
+				externalLinkContext(),
+			);
+			assert.strictEqual(
+				body,
+				`<area href="${href}" alt="x" rel="noreferrer" target="_blank"/>`,
+			);
+		});
+	}
+
+	it("opens external links in a new tab when the page url is not known", async () => {
+		page.url = undefined;
 		const { body } = await render(path, props, externalLinkContext());
-		assert.strictEqual(
-			body,
-			'<area href="/r/external?url=https%3A%2F%2Fexample.org&amp;from=%2Fdemo%2Flink" alt="x" rel="external"/>',
-		);
+		assert.strictEqual(body, newTab);
 	});
 });
 

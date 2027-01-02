@@ -1,4 +1,5 @@
-export const externalLinkPath = "/r/external";
+export const externalLinkPath = "/r";
+export const externalLinkSameSiteHosts = [];
 
 export default Object.keys(import.meta.glob("../routes/**/+page.svelte"))
 	.map(
@@ -8,5 +9,7 @@ export default Object.keys(import.meta.glob("../routes/**/+page.svelte"))
 				.replace(/\/\+page\.svelte$/, "")
 				.replace(/\/\([^/]+\)/g, "") || "/",
 	)
-	.filter((loc) => !loc.includes("[") && loc !== externalLinkPath)
+	.filter(
+		(loc) => !loc.includes("[") && !loc.startsWith(`${externalLinkPath}/`),
+	)
 	.sort();

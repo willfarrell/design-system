@@ -15,7 +15,7 @@ const paths = globSync("**/+page.svelte", { cwd: routesDir })
 		(loc) =>
 			!loc.includes("[") &&
 			loc !== "/component/dialog-fallback" &&
-			loc !== "/r/external",
+			!loc.startsWith("/r/"),
 	)
 	.sort();
 
