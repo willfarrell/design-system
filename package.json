@@ -77,11 +77,27 @@
 			"glob": ">=15.0.3",
 			"minimatch": ">=11.0.13"
 		},
+		"@cloudflare/vite-plugin": {
+			"ws": ">=8.23.4"
+		},
+		"miniflare": {
+			"ws": ">=8.23.4"
+		},
 		"svgo": {
+			"css-select": ">=7.0.0",
 			"css-what": ">=8.1.0"
 		},
-		"cheerio-select": {
-			"css-what": ">=8.1.0"
+		"cheerio": {
+			"css-select": ">=7.0.0",
+			"css-what": ">=8.1.0",
+			"dom-serializer": ">=3.2.0",
+			"domelementtype": ">=3.0.0",
+			"domhandler": ">=6.0.2",
+			"domutils": ">=4.2.0",
+			"htmlparser2": ">=12.0.0",
+			"parse5": ">=8.1.1",
+			"parse5-htmlparser2-tree-adapter": ">=8.0.2",
+			"parse5-parser-stream": ">=8.1.1"
 		}
 	},
 	"workspaces": [
