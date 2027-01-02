@@ -2,6 +2,7 @@
 import { getContext } from "svelte";
 import { page } from "$app/state";
 import allowedAttributes from "../utils/attributes.js";
+import { build } from "../utils/externalLink.js";
 import safeHref from "../utils/safeHref.js";
 
 const elementAttributes = new Set([
@@ -18,6 +19,7 @@ const elementAttributes = new Set([
 
 const { ...rawProps } = $props();
 const externalLinkPath = getContext("externalLinkPath");
+const sameSiteHosts = getContext("externalLinkSameSiteHosts");
 const path = $derived.by(() => {
 	try {
 		return page.url.pathname + page.url.hash;
@@ -26,9 +28,9 @@ const path = $derived.by(() => {
 	}
 });
 
-const from = $derived.by(() => {
+const siteHost = $derived.by(() => {
 	try {
-		return page.url.pathname + page.url.search;
+		return page.url.host;
 	} catch {
 		return "";
 	}
@@ -37,12 +39,15 @@ const from = $derived.by(() => {
 const props = $derived.by(() => {
 	const p = { ...rawProps, href: safeHref(rawProps.href) };
 	if (p.href?.substring(0, 8) === "https://") {
-		if (typeof externalLinkPath === "string" && externalLinkPath) {
-			const params = new URLSearchParams({ url: p.href });
-			if (from) params.set("from", from);
+		const externalLink = build(p.href, {
+			path: externalLinkPath,
+			siteHost,
+			sameSiteHosts,
+		});
+		if (externalLink) {
 			const rel = `${p.rel ?? ""}`.split(/\s+/).filter(Boolean);
 			if (!rel.includes("external")) rel.push("external");
-			p.href = `${externalLinkPath}?${params}`;
+			p.href = externalLink;
 			p.rel = rel.join(" ");
 		} else {
 			p.rel ??= "noreferrer";

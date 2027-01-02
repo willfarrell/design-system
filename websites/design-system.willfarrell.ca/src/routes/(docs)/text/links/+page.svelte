@@ -53,7 +53,8 @@ const page = {
 
 const externalLinkContext = `import { setContext } from "svelte";
 
-setContext("externalLinkPath", "/r/external");`;
+setContext("externalLinkPath", "/r");
+setContext("externalLinkSameSiteHosts", ["app.example.com"]);`;
 </script>
 
 <svelte:head>
@@ -100,24 +101,27 @@ setContext("externalLinkPath", "/r/external");`;
 	</Section>
 	<Section>
 		<H2 id="external-link-notice">External link notice</H2>
-		<P>When a layout sets the external link path in context, <Code>A</Code> and <Code>Area</Code> send <Code>https://</Code> links to that page instead of straight to the destination. The link gets <Code>rel="external"</Code> and opens in the same tab. Without the context, external links open in a new tab.</P>
+		<P>When a layout sets the external link path in context, <Code>A</Code> and <Code>Area</Code> send <Code>https://</Code> links to that route instead of straight to the destination. The link gets <Code>rel="external"</Code> and opens in the same tab. Without the context, external links open in a new tab.</P>
 		<P>To turn it on, set the context in the root layout.</P>
 		<Codeblock language="js" code={externalLinkContext} />
-		<P>The notice page receives two query parameters.</P>
+		<P><Code>externalLinkSameSiteHosts</Code> lists the other hosts you run. Write each host in full, with its port if it has one. A subdomain of a listed host does not match. Leave the list out if you have no other hosts.</P>
+		<P>The route carries the destination unchanged in its path. On this page, a link to <Code>https://example.org/a%20b?q=1#c</Code> becomes <Code>/r/cross-origin/example.org/a%20b?q=1#c</Code>. The segment after <Code>/r</Code> is the class of the link.</P>
 		<Ul>
-			<Li><Code>url</Code> is the destination.</Li>
-			<Li><Code>from</Code> is the path and query string of the page the reader came from.</Li>
+			<Li><Code>same-origin</Code> is a link to this site's own host.</Li>
+			<Li><Code>same-site</Code> is a link to a host in the list.</Li>
+			<Li><Code>cross-origin</Code> is a link to any other host.</Li>
 		</Ul>
-		<P>On this page, a link to <Code>https://example.org</Code> becomes <Code>/r/external?url=https%3A%2F%2Fexample.org&amp;from=%2Ftext%2Flinks</Code>.</P>
-		<P>The notice page must do the following.</P>
+		<P>A path cannot carry every address. Links with credentials, an IPv6 host, a path that is not valid UTF-8, or a name that SvelteKit reserves, such as <Code>/__data.json</Code>, open in a new tab instead.</P>
+		<P>The route must do the following.</P>
 		<Ul>
+			<Li>Read the raw <Code>url.pathname</Code> and <Code>url.search</Code>, because route parameters are already decoded.</Li>
 			<Li>Accept only <Code>https:</Code> destinations without credentials.</Li>
-			<Li>Show the destination.</Li>
-			<Li>Offer a Continue link and a Back link.</Li>
-			<Li>Never redirect on its own.</Li>
-			<Li>Send a <Code>Connection-Allowlist</Code> header that allows only the destination origin.</Li>
+			<Li>Work out the class itself, and respond with 400 when the path has a different one.</Li>
+			<Li>Redirect same-origin and same-site links to the full address, without showing a page.</Li>
+			<Li>Show a notice for cross-origin links, with the destination, a Continue link and a Back link. Never redirect them.</Li>
+			<Li>Send a <Code>Connection-Allowlist</Code> header with the notice that allows only the destination origin.</Li>
 		</Ul>
-		<P>This site's <Code>/r/external</Code> page is a working example. Its source is in <Code>src/routes/(page)/r/external</Code>. The links under References on this page go through it.</P>
+		<P>The <Code>parse</Code> function in <Code>@willfarrell-ds/svelte/utils/externalLink.js</Code> does the first three. This site's <Code>/r</Code> route is a working example. Its source is in <Code>src/routes/(page)/r/[kind]/[host]/[...path]</Code>. The links under References on this page go through it.</P>
 	</Section>
 	<Section>
 		<H2 id="accessibility">Accessibility</H2>

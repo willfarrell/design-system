@@ -1,5 +1,6 @@
 import adapter from "@sveltejs/adapter-cloudflare";
 import { sveltekit } from "@sveltejs/kit/vite";
+import scriptIntegrity from "@willfarrell-ds/svelte/vite/scriptIntegrity.js";
 import basicSsl from "@vitejs/plugin-basic-ssl";
 import { defineConfig } from "vite";
 import mkcert from "vite-plugin-mkcert";
@@ -49,6 +50,7 @@ export default defineConfig({
 			? basicSsl()
 			: mkcert({ mkcertPath: process.env.MKCERT_PATH }),
 		sriPrerendered(),
+		scriptIntegrity(),
 	],
 	build: {
 		assetsInlineLimit: 0,

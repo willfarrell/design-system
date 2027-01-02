@@ -8,6 +8,7 @@
 		"elements/",
 		"hooks/",
 		"utils/",
+		"vite/",
 		"!**/*.test.js",
 		"!**/*.test.svelte",
 		"!**/.DS_Store"
@@ -16,7 +17,8 @@
 		"./components/*": "./components/*",
 		"./elements/*": "./elements/*",
 		"./hooks/*": "./hooks/*",
-		"./utils/*": "./utils/*"
+		"./utils/*": "./utils/*",
+		"./vite/*": "./vite/*"
 	},
 	"scripts": {
 		"test": "node --test --experimental-test-module-mocks '**/*.test.js'"

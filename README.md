@@ -72,7 +72,7 @@ import Codeblock from "@willfarrell-ds/svelte/components/Codeblock.svelte";
 <Codeblock language="js" code={'console.log("hi")'} />
 ```
 
-Components are under `components/`, thin element wrappers under `elements/`, and SvelteKit `handle` middleware (cache control, comment stripping, and similar) under `hooks/`.
+Components are under `components/`, thin element wrappers under `elements/`, SvelteKit `handle` middleware (cache control, comment stripping, and similar) under `hooks/`, and Vite plugins under `vite/`. `vite/scriptIntegrity.js` and `hooks/integrityMiddleware.js` add `integrity` to same-origin scripts until SvelteKit supports it ([sveltejs/kit#17399](https://github.com/sveltejs/kit/pull/17399)).
 
 ### CLI
 
