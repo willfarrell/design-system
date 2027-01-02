@@ -1,9 +1,6 @@
 import { error, redirect } from "@sveltejs/kit";
 import { parse } from "@willfarrell-ds/svelte/utils/externalLink.js";
-import {
-	externalLinkPath,
-	externalLinkSameSiteHosts,
-} from "#scripts/pages.js";
+import { externalLinkPath, externalLinkSameSiteHosts } from "#scripts/pages.js";
 
 export const trailingSlash = "ignore";
 

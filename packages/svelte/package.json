@@ -1,6 +1,6 @@
 {
 	"name": "@willfarrell-ds/svelte",
-	"version": "0.0.0-beta.4",
+	"version": "0.0.0-beta.5",
 	"type": "module",
 	"description": "Design system using Svelte",
 	"files": [
@@ -34,7 +34,7 @@
 	},
 	"homepage": "https://github.com/willfarrell/design-system#readme",
 	"dependencies": {
-		"@willfarrell-ds/vanilla": "0.0.0-beta.4",
+		"@willfarrell-ds/vanilla": "0.0.0-beta.5",
 		"pretty": "2.0.0"
 	},
 	"peerDependencies": {
